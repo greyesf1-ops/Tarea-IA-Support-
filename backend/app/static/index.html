@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Intake AI</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Opcion D</span>
+          <h1>Support Intake AI</h1>
+          <p>
+            Sube capturas, tickets, formularios o soportes simples y recibe una
+            clasificacion explicable con salida estructurada, advertencias y
+            preguntas de aclaracion cuando haga falta.
+          </p>
+          <div class="hero-points">
+            <span>LLM</span>
+            <span>Structured Output</span>
+            <span>Tool Calling</span>
+            <span>Workflow Agentic</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-label">Flujo</p>
+          <ol>
+            <li>Subida del archivo</li>
+            <li>Extraccion de senales</li>
+            <li>Agente con tools</li>
+            <li>JSON validado para la UI</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="upload-form" class="upload-panel">
+          <label for="file-input" class="dropzone">
+            <input id="file-input" type="file" accept=".pdf,image/*,.jfif,.bmp,.gif" required />
+            <span class="dropzone-title">Arrastra tu archivo o haz clic para cargarlo</span>
+            <span class="dropzone-subtitle">
+              Formatos permitidos: PDF o imagen comun
+            </span>
+          </label>
+          <button type="submit" id="submit-button">Analizar documento</button>
+        </form>
+
+        <section class="status-panel">
+          <div class="status-header">
+            <h2>Estado del procesamiento</h2>
+            <span id="status-pill" class="pill neutral">Esperando archivo</span>
+          </div>
+          <ul class="timeline" id="timeline">
+            <li>Listo para recibir un documento.</li>
+          </ul>
+        </section>
+      </section>
+
+      <section id="result-grid" class="result-grid hidden">
+        <article class="card">
+          <p class="card-label">Resumen</p>
+          <h2 id="summary-text">-</h2>
+          <div class="meta-row">
+            <span id="status-tag" class="pill">-</span>
+            <span id="type-tag" class="pill">-</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Datos extraidos</p>
+          <pre id="extracted-data" class="json-box"></pre>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Advertencias</p>
+          <ul id="warnings-list" class="stack-list"></ul>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Preguntas de aclaracion</p>
+          <ul id="questions-list" class="stack-list"></ul>
+        </article>
+
+        <article class="card wide">
+          <p class="card-label">Tool trace</p>
+          <div id="trace-list" class="trace-list"></div>
+        </article>
+
+        <article class="card wide">
+          <p class="card-label">JSON final</p>
+          <pre id="raw-json" class="json-box"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
